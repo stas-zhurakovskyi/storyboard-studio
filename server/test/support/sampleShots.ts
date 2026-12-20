@@ -1,0 +1,136 @@
+import type { LlmShot } from '../../src/llm/llmResponse.ts'
+
+const EVENING = 'rooftop restaurant, evening, city lights'
+const LATER = 'rooftop restaurant, later, empty, dark outside'
+const JACKET = "Maya wears Claire's grey jacket over her red dress."
+
+/** A valid split of SAMPLE_SCENE_TEXT (12 shots, 47 s). Test fixture: deep-copy before mutating. */
+export function sampleShots(): LlmShot[] {
+  return JSON.parse(JSON.stringify(SAMPLE_SHOTS)) as LlmShot[]
+}
+
+const SAMPLE_SHOTS: LlmShot[] = [
+  {
+    number: 1,
+    duration: 4,
+    shotSize: 'wide',
+    characters: ['maya'],
+    action: 'Maya waits alone at a corner table, city lights behind her.',
+    line: null,
+    setting: EVENING,
+    visualNotes: '',
+  },
+  {
+    number: 2,
+    duration: 3,
+    shotSize: 'detail',
+    characters: ['maya'],
+    action: 'Maya checks her phone. No messages.',
+    line: null,
+    setting: EVENING,
+    visualNotes: '',
+  },
+  {
+    number: 3,
+    duration: 4,
+    shotSize: 'medium',
+    characters: ['claire', 'maya'],
+    action: 'Claire arrives out of breath and sits down without asking.',
+    line: { speaker: 'claire', text: "You weren't supposed to find out like this." },
+    setting: EVENING,
+    visualNotes: '',
+  },
+  {
+    number: 4,
+    duration: 4,
+    shotSize: 'close',
+    characters: ['claire'],
+    action: 'Claire leans in, speaking fast.',
+    line: { speaker: 'claire', text: 'I wanted to tell you myself, before the board meeting,' },
+    setting: EVENING,
+    visualNotes: '',
+  },
+  {
+    number: 5,
+    duration: 5,
+    shotSize: 'medium',
+    characters: ['claire', 'maya'],
+    action: "Over Maya's shoulder: Claire keeps talking.",
+    line: {
+      speaker: 'claire',
+      text: "before anyone from the family could twist it into something it isn't,",
+    },
+    setting: EVENING,
+    visualNotes: '',
+  },
+  {
+    number: 6,
+    duration: 3,
+    shotSize: 'close',
+    characters: ['maya'],
+    action: "Maya's face stays still.",
+    line: { speaker: 'claire', text: 'because I know how it looks' },
+    setting: EVENING,
+    visualNotes: '',
+  },
+  {
+    number: 7,
+    duration: 4,
+    shotSize: 'close',
+    characters: ['claire'],
+    action: "Claire holds Maya's gaze.",
+    line: { speaker: 'claire', text: 'and I know what you think of me right now.' },
+    setting: EVENING,
+    visualNotes: '',
+  },
+  {
+    number: 8,
+    duration: 2,
+    shotSize: 'close',
+    characters: ['maya'],
+    action: 'Maya answers coldly.',
+    line: { speaker: 'maya', text: 'Then tell me. Now.' },
+    setting: EVENING,
+    visualNotes: '',
+  },
+  {
+    number: 9,
+    duration: 4,
+    shotSize: 'medium',
+    characters: ['maya', 'claire'],
+    action: 'A waiter sets down two glasses of wine. Neither of them touches it.',
+    line: null,
+    setting: EVENING,
+    visualNotes: '',
+  },
+  {
+    number: 10,
+    duration: 4,
+    shotSize: 'detail',
+    characters: ['maya', 'claire'],
+    action: 'Claire slides a folded document across the table. Maya reads it; her hand shakes.',
+    line: null,
+    setting: EVENING,
+    visualNotes: '',
+  },
+  {
+    number: 11,
+    duration: 5,
+    shotSize: 'wide',
+    characters: ['maya', 'claire'],
+    action: 'Later. The restaurant is empty. Maya stands at the railing; Claire joins her.',
+    line: null,
+    setting: LATER,
+    visualNotes: JACKET,
+  },
+  {
+    number: 12,
+    duration: 5,
+    shotSize: 'close',
+    characters: ['maya', 'claire'],
+    action: "Claire speaks softly. Maya doesn't answer; she takes Claire's hand.",
+    line: { speaker: 'claire', text: "I'm not leaving you alone with this." },
+    setting: LATER,
+    visualNotes: JACKET,
+  },
+]

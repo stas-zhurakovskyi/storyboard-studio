@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- "Scene timeline" mark: shots as blocks whose width is their duration, the blue one is current. -->
+  <style>
+    .tile { fill: #141518 }
+    .shot { fill: #ffffff }
+    .current { fill: #6d7cff }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #f3f3f0 }
+      .shot { fill: #141518 }
+      .current { fill: #2236e0 }
+    }
+  </style>
+  <rect class="tile" width="64" height="64" rx="14"/>
+  <rect class="shot" x="9" y="21" width="20" height="22" rx="3"/>
+  <rect class="shot" x="32" y="21" width="10" height="22" rx="3"/>
+  <rect class="current" x="45" y="21" width="10" height="22" rx="3"/>
+</svg>

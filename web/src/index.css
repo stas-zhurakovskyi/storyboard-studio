@@ -1,0 +1,190 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource/fira-sans/400.css';
+@import '@fontsource/fira-sans/500.css';
+@import '@fontsource/fira-sans/600.css';
+@import '@fontsource/fira-sans-extra-condensed/500.css';
+@import '@fontsource/fira-sans-extra-condensed/600.css';
+@import '@fontsource/courier-prime/400.css';
+
+/*
+ * Contact-sheet palette: ink on paper, colour only for attention.
+ *   live  (ultramarine) = something is happening (generating, LLM working)
+ *   alert (red)         = the producer has to act
+ * Light and dark follow the system via light-dark().
+ */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #131417);
+  --sheet: light-dark(#f2f2f0, #1c1d21);
+  --ink: light-dark(#141518, #f3f3f0);
+  --graphite: light-dark(#5a5e66, #a2a6ad);
+  --rule: light-dark(#dadbdd, #303238);
+  --live: light-dark(#2236e0, #8a98ff);
+  --live-soft: light-dark(#eaedff, #1b2150);
+  --alert: light-dark(#c8291d, #ff7b6f);
+  --alert-soft: light-dark(#fdedeb, #3a1714);
+
+  /* shadcn variables mapped onto the palette */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--sheet);
+  --secondary-foreground: var(--ink);
+  --muted: var(--sheet);
+  --muted-foreground: var(--graphite);
+  --accent: var(--sheet);
+  --accent-foreground: var(--ink);
+  --destructive: var(--alert);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--live);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: 'Fira Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-slate: 'Fira Sans Extra Condensed', 'Fira Sans', ui-sans-serif, sans-serif;
+  --font-script: 'Courier Prime', ui-monospace, Menlo, monospace;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.35;
+
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-rule: var(--rule);
+  --color-live: var(--live);
+  --color-live-soft: var(--live-soft);
+  --color-alert: var(--alert);
+  --color-alert-soft: var(--alert-soft);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    min-width: 0;
+  }
+  html {
+    scroll-padding-top: 72px;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--live);
+    outline-offset: 2px;
+  }
+  button,
+  a,
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frame states */
+@utility hatch {
+  background:
+    repeating-linear-gradient(135deg, var(--rule) 0 1.5px, transparent 1.5px 9px), var(--sheet);
+}
+@utility shimmer {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--live) 22%, transparent),
+      transparent
+    );
+    transform: translateY(-100%);
+    animation: sweep 1.8s linear infinite;
+  }
+}
+@utility seg-live {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+    transform: translateX(-100%);
+    animation: slide 1.6s linear infinite;
+  }
+}
+@utility pulse-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes slide {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
